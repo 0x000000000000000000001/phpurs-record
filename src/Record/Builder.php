@@ -1,42 +1,48 @@
 <?php
+declare(strict_types=1);
 
-$_copyRecord = function ($rec) {
+namespace Record\Builder;
+
+function copyRecord(object|array $rec): object|array
+{
     if (\is_object($rec)) {
         return clone $rec;
-    } elseif (\is_array($rec)) {
-        return $rec;
     }
     return $rec;
-};
+}
 
-$_unsafeInsert = function ($l, $a, $rec) {
+function unsafeInsert(string $l, mixed $a, object|array $rec): object|array
+{
     if (\is_array($rec)) {
         $rec[$l] = $a;
     } else {
         $rec->{$l} = $a;
     }
     return $rec;
-};
+}
 
-$_unsafeModify = function ($l, $f, $rec) {
+function unsafeModify(string $l, callable $f, object|array $rec): object|array
+{
     if (\is_array($rec)) {
         $rec[$l] = $f($rec[$l]);
     } else {
         $rec->{$l} = $f($rec->{$l});
     }
     return $rec;
-};
+}
 
-$_unsafeDelete = function ($l, $rec) {
+function unsafeDelete(string $l, object|array $rec): object|array
+{
     if (\is_array($rec)) {
         unset($rec[$l]);
     } else {
         unset($rec->{$l});
     }
     return $rec;
-};
+}
 
-$_unsafeRename = function ($l1, $l2, $rec) {
+function unsafeRename(string $l1, string $l2, object|array $rec): object|array
+{
     if (\is_array($rec)) {
         $rec[$l2] = $rec[$l1];
         unset($rec[$l1]);
@@ -45,12 +51,4 @@ $_unsafeRename = function ($l1, $l2, $rec) {
         unset($rec->{$l1});
     }
     return $rec;
-};
-
-$exports['copyRecord'] = $_copyRecord;
-$exports['unsafeInsert'] = $_unsafeInsert;
-$exports['unsafeModify'] = $_unsafeModify;
-$exports['unsafeDelete'] = $_unsafeDelete;
-$exports['unsafeRename'] = $_unsafeRename;
-
-return $exports;
+}
